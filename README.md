@@ -17,9 +17,13 @@ additional and private feeds.
 
 | app.json entry | NuGet package id |
 | --- | --- |
-| `application` | `microsoft.application.symbols` |
+| `application` | `microsoft.application.symbols`, `microsoft.baseapplication.symbols.<id>`, `microsoft.systemapplication.symbols.<id>` and `microsoft.businessfoundation.symbols.<id>` |
 | `platform`    | `microsoft.platform.symbols` (tracks the `application` major, since `platform` is a placeholder) |
 | `dependencies[]` | `<publisher>.<name>.symbols.<id>` — publisher/name keep `. _ -` and drop other characters; lowercased. A feed may override this with a [custom name schema](#custom-package-name-schema). |
+
+If `bcSymbols.countryCode` is set to a country such as `de`, the localized
+packages are used for Application and Base Application, for example
+`microsoft.application.de.symbols`. The other packages have no country variant.
 
 For each package the highest version on the requested **major** line that is
 `>=` the app.json version is chosen (BC dependency versions are minimums).
@@ -34,7 +38,8 @@ on the feed. Downloaded `(package, version)` pairs are cached in
 | `bcSymbols.useDefaultFeeds` | `true` | Include the public MS + AppSource feeds. |
 | `bcSymbols.feeds` | `[]` | Additional feeds (searched after the defaults). |
 | `bcSymbols.targetDirectory` | `.alpackages` | Output directory, relative to `app.json`. |
-| `bcSymbols.includeApplicationAndPlatform` | `true` | Also fetch Application + Platform symbols. |
+| `bcSymbols.includeApplicationAndPlatform` | `true` | Also fetch the Microsoft symbols: Platform, Application, Base Application, System Application and Business Foundation. |
+| `bcSymbols.countryCode` | `w1` | Country version of the Application and Base Application symbols, e.g. `de`, `us` or `gb`. `w1` (or empty) is the international version. |
 
 ### Adding a private feed
 
